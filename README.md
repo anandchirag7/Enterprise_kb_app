@@ -65,3 +65,15 @@ cd frontend
 npm install
 npm start
 ```
+
+python.exe -m uvicorn main:app --reload
+
+npm run dev
+
+
+step 1 : extract_raw_pdf.py --pdf_path 7m.pdf --output raw_7m.json --assets_dir ./uploads/7m/assets
+step 2 : python build_rag_graph.py --raw_json raw_7m.json --enriched_json enriched_7m.json --neo4j_uri neo4j+s://e8452459.databases.neo4j.io --neo4j_user neo4j --neo4j_password Z84_fzAbecAayk_Bk3UMjXPsucpsphdM8kg8JqzMqf0
+step 3 : python generate_ontology_config.py --raw_json raw_7m.json --doc_id 7m
+step 4 : python build_ontology_layer.py --neo4j_uri neo4j+s://e8452459.databases.neo4j.io --neo4j_user neo4j --neo4j_password Z84_fzAbecAayk_Bk3UMjXPsucpsphdM8kg8JqzMqf0 --doc_id 7m --with_spec_items
+step 5 : python index_chunks_pgvector.py --neo4j_uri neo4j+s://e8452459.databases.neo4j.io --neo4j_user neo4j --neo4j_password Z84_fzAbecAayk_Bk3UMjXPsucpsphdM8kg8JqzMqf0 --pg_host localhost --pg_port 5433 --pg_dbname postgres --pg_user postgres --pg_password 522771708@Sbi --doc_id 7m
+
